@@ -1,0 +1,24 @@
+name: Continuous Build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Compile C++ Game
+      run: g++ t-rex.cpp -o t-rex.exe
+
+    - name: Upload Playable Executable
+    # This makes the game downloadable from the "Actions" tab
+      uses: actions/upload-artifact@v4
+      with:
+        name: t-rex-windows-game
+        path: t-rex.exe
